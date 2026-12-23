@@ -3,18 +3,18 @@ const MySQLStore = require('express-mysql-session')(session);
 
 
 const dbOptions = {
-  host: 'localhost',
-  user: 'root',
-  password: 'Jonathan4682',
-  database: 'WebAccount',
-  port: 3307
+host: process.env.MYSQLHOST,
+user: process.env.MYSQLUSER,
+password: process.env.MYSQLPASSWORD,
+database: process.env.MYSQLDATABASE,
+port: process.env.MYSQLPORT
 };
 
 const sessionStore = new MySQLStore(dbOptions);
 
 const sessionMiddleware = (session({
   key: 'session_cookie_name',  // optional, default is 'connect.sid'
-  secret: 'Key',
+  secret: process.env.SESSION_SECRET,
   store: sessionStore,
   resave: false,
   saveUninitialized: false,
