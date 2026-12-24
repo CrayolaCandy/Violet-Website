@@ -8,6 +8,12 @@ app.use(express.static("skins"))
 app.use(express.static("script"))
 app.use(express.static("backend/frontendServer"))
 
+app.use("/script", express.static("script"))
+app.use("/styles", express.static("styles"))
+app.use("/skins", express.static("skins"))
+app.use("/images", express.static("images"))
+app.use("/dataObject", express.static("dataObject"))
+
 app.use(express.urlencoded({extended:true}))
 app.use(express.json());
 
@@ -62,7 +68,7 @@ const checkLog = require('./routes/loggedIn.cjs')
 app.use('/', checkLog.router)
 const logout = require('./routes/logout.cjs')
 app.use('/', logout)
-
+/*
 const fetchChat = require('./database/users/chatTitle.cjs')
 app.use('/', fetchChat)
 
@@ -76,4 +82,20 @@ const updateMessage = require("./database/users/updateMessage.cjs")
 app.use('/', updateMessage)
 const chatImage = require('./database/users/chatImage.cjs')
 app.use('/', chatImage);
+*/
+app.get('/api/stats/:name', async (req, res) => {
+  const url = `https://stats.pika-network.net/api/profile/${encodeURIComponent(req.params.name)}/leaderboard?type=bedwars&interval=total&mode=ALL_MODES`
+  try {
+const response = await fetch(url, {
+  headers: { 'X-Api-Key': process.env.PIKA_API_KEY }
+})
+    if (!response.ok) return res.sendStatus(response.status)
+    const text = await response.text()
+res.json(text ? JSON.parse(text) : {})
+  } catch (error) {
+    console.error(error.message)
+    res.sendStatus(502)
+  }
+})
+
 app.listen(3000);

@@ -25,9 +25,11 @@
         <div class="orderOption">
           <span class="profileOption ">Orders</span>
         </div>
-        <div class="conversationAttended">
-          <span class="profileOption">Conversation</span>
-        </div>
+<!--
+<div class="conversationAttended">
+  <span class="profileOption">Conversation</span>
+</div>
+-->
       </div>
     </div>
 
@@ -49,5 +51,38 @@
   <script type = "module" src = "/userProfileBox.js"></script>
   <script type = "module" src = "/newSettingButton.js"></script>
   <script type = "module" src = "/updateCheck.js"></script>
+<script>// BedwarStat button
+document.querySelector(".bedwarStatus").addEventListener("click", async function () {
+  const choiceResult = document.querySelector(".choiceResult")
+  const show = (text) => {
+    choiceResult.innerHTML = `<div class="resultInner choiceChosen"></div>`
+    const box = choiceResult.querySelector(".choiceChosen")
+    box.style.whiteSpace = "pre-line"
+    box.textContent = text
+  }
+
+  const mcName = localStorage.getItem("mcName")
+  if (!mcName || mcName === "null") {
+    show("Add your Player Name in settings first")
+    return
+  }
+
+  show("Loading...")
+  try {
+    const res = await fetch(`/api/stats/${encodeURIComponent(mcName)}`)
+    if (!res.ok) throw new Error(res.status)
+    const stats = await res.json()
+    const get = (key) => stats[key]?.entries?.[0]?.value ?? "N/A"
+
+    show(`${mcName}
+Final Kills: ${get("Final kills")}
+Beds Destroyed: ${get("Beds destroyed")}
+Wins: ${get("Wins")}
+Highest Winstreak: ${get("Highest winstreak reached")}`)
+  } catch (error) {
+    console.error(error)
+    show("Couldn't load stats. Try again later.")
+  }
+})</script>
 </body>
 </html>

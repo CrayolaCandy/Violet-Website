@@ -9,9 +9,11 @@ head.innerHTML += `
               <div>
                 <a href="./playerList.html"><span class = "player">Player</span></a>
               </div>
+<!--
               <div>
                 <a href="./chatTItle.html"><span class = "chatTitle">Message</span></a>
               </div>
+-->
           </div>
         <!--User Login Section-->
           <div class = "right-section">
